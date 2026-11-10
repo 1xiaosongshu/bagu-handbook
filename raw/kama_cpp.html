@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>C++面经汇总｜嵌入式/后端开发面试经验｜字节百度小鹏等公司面经合集 | 卡码笔记｜程序员面试题库，Java、C++、Go、Agent、大模型八股文</title>
+    <meta name="generator" content="VuePress 1.9.10">
+    <link rel="icon" href="https://file1.kamacoder.com/i/web/2025-08-14kamabij.jpg">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script>
+      var _hmt = _hmt || [];
+      (function() {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?2ea20ae8da307f7b54137ae9b4fc95b0";
+        var s = document.getElementsByTagName("script")[0]; 
+        s.parentNode.insertBefore(hm, s);
+      })();
+       // 统计每个页面的UV、PV，核心：监听 VuePress 路由变化，主动上报页面访问
+      document.addEventListener('vuepress:routeChanged', () => {
+        if (window._hmt) {
+          _hmt.push(['_trackPageview', window.location.pathname + window.location.hash]);
+        }
+      });
+    </script>
+    <meta name="description" content="汇总真实C++面经，涵盖字节跳动、百度、小鹏汽车、广联达等公司，包含嵌入式开发、C++后端、测试开发等方向，适用于校招与实习面试准备。同时提炼面试官考察重点、技术追问方向和复习建议，适合准备Java后端、C++开发、大厂面经、校招、秋招和实习面试。">
+    <meta property="article:modified_time" content="2026-05-25T07:50:35.000Z">
+    <meta property="og:site_name" content="卡码笔记｜程序员面试题库，Java、C++、Go、Agent、大模型八股文">
+    <meta property="og:title" content="C++面经汇总｜嵌入式/后端开发面试经验｜字节百度小鹏等公司面经合集">
+    <meta property="og:description" content="汇总真实C++面经，涵盖字节跳动、百度、小鹏汽车、广联达等公司，包含嵌入式开发、C++后端、测试开发等方向，适用于校招与实习面试准备。同时提炼面试官考察重点、技术追问方向和复习建议，适合准备Java后端、C++开发、大厂面经、校招、秋招和实习面试。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="/interview/cpp/">
+    <meta name="twitter:title" content="C++面经汇总｜嵌入式/后端开发面试经验｜字节百度小鹏等公司面经合集">
+    <meta name="twitter:description" content="汇总真实C++面经，涵盖字节跳动、百度、小鹏汽车、广联达等公司，包含嵌入式开发、C++后端、测试开发等方向，适用于校招与实习面试准备。同时提炼面试官考察重点、技术追问方向和复习建议，适合准备Java后端、C++开发、大厂面经、校招、秋招和实习面试。">
+    <meta name="twitter:url" content="/interview/cpp/">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:label2" content="Filed under">
+    <meta name="twitter:data2" content="C++, 嵌入式, 后端开发, 面经, 校招, 实习">
+    <meta property="article:tag" content="C++">
+    <meta name="keywords" content="C++面经,嵌入式面经,C++后端面经,大厂面经,字节面经,百度面经,小鹏面经,广联达面经,校招面经,实习面经,C++开发面试">
+    <meta name="tags" content="C++,嵌入式,后端开发,面经,校招,实习">
+    <meta name="theme-color" content="#3eaf7c">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    
+    <link rel="preload" href="/assets/css/0.styles.88f5c8c7.css" as="style"><link rel="preload" href="/assets/js/app.cc3b97ea.js" as="script"><link rel="preload" href="/assets/js/2.a7b01108.js" as="script"><link rel="preload" href="/assets/js/1.86f1b283.js" as="script"><link rel="preload" href="/assets/js/211.67bb9d14.js" as="script">
+    <link rel="stylesheet" href="/assets/css/0.styles.88f5c8c7.css">
+  </head>
+  <body>
+    <div id="app" data-server-rendered="true"><div class="theme-container sidebar-open"><header class="navbar"><div class="sidebar-button"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" viewBox="0 0 448 512" class="icon"><path fill="currentColor" d="M436 124H12c-6.627 0-12-5.373-12-12V80c0-6.627 5.373-12 12-12h424c6.627 0 12 5.373 12 12v32c0 6.627-5.373 12-12 12zm0 160H12c-6.627 0-12-5.373-12-12v-32c0-6.627 5.373-12 12-12h424c6.627 0 12 5.373 12 12v32c0 6.627-5.373 12-12 12zm0 160H12c-6.627 0-12-5.373-12-12v-32c0-6.627 5.373-12 12-12h424c6.627 0 12 5.373 12 12v32c0 6.627-5.373 12-12 12z"></path></svg></div> <a href="/" class="home-link router-link-active"><!----> <span class="site-name">卡码笔记-最强八股文</span></a> <div class="links"><!----> <nav class="nav-links can-hide"><div class="nav-item"><a href="/" class="nav-link">
+  首页
+</a></div><div class="nav-item"><a href="/base/" class="nav-link">
+  计算机基础
+</a></div><div class="nav-item"><a href="/python/" class="nav-link">
+  Python
+</a></div><div class="nav-item"><a href="/cpp/" class="nav-link">
+  C++
+</a></div><div class="nav-item"><a href="/java/" class="nav-link">
+  Java
+</a></div><div class="nav-item"><a href="/go/" class="nav-link">
+  Go
+</a></div><div class="nav-item"><a href="/llm/" class="nav-link">
+  🔥大模型🔥
+</a></div><div class="nav-item"><div class="dropdown-wrapper"><button type="button" aria-label="大厂面经" class="dropdown-title"><span class="title">大厂面经</span> <span class="arrow down"></span></button> <button type="button" aria-label="大厂面经" class="mobile-dropdown-title"><span class="title">大厂面经</span> <span class="arrow right"></span></button> <ul class="nav-dropdown" style="display:none;"><li class="dropdown-item"><!----> <a href="/interview/llm/" class="nav-link">
+  大模型面经
+</a></li><li class="dropdown-item"><!----> <a href="/interview/java/" class="nav-link">
+  Java面经
+</a></li><li class="dropdown-item"><!----> <a href="/interview/cpp/" aria-current="page" class="nav-link router-link-exact-active router-link-active">
+  C++面经
+</a></li></ul></div></div><div class="nav-item"><a href="https://github.com/youngyangyang04/llm-master" target="_blank" rel="noopener noreferrer" class="nav-link external">
+  大模型Github
+  <span><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg> <span class="sr-only">(opens new window)</span></span></a></div><div class="nav-item"><a href="https://programmercarl.com/" target="_blank" rel="noopener noreferrer" class="nav-link external">
+  代码随想录
+  <span><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg> <span class="sr-only">(opens new window)</span></span></a></div> <!----></nav></div></header> <div class="sidebar-mask"></div> <aside class="sidebar"><nav class="nav-links"><div class="nav-item"><a href="/" class="nav-link">
+  首页
+</a></div><div class="nav-item"><a href="/base/" class="nav-link">
+  计算机基础
+</a></div><div class="nav-item"><a href="/python/" class="nav-link">
+  Python
+</a></div><div class="nav-item"><a href="/cpp/" class="nav-link">
+  C++
+</a></div><div class="nav-item"><a href="/java/" class="nav-link">
+  Java
+</a></div><div class="nav-item"><a href="/go/" class="nav-link">
+  Go
+</a></div><div class="nav-item"><a href="/llm/" class="nav-link">
+  🔥大模型🔥
+</a></div><div class="nav-item"><div class="dropdown-wrapper"><button type="button" aria-label="大厂面经" class="dropdown-title"><span class="title">大厂面经</span> <span class="arrow down"></span></button> <button type="button" aria-label="大厂面经" class="mobile-dropdown-title"><span class="title">大厂面经</span> <span class="arrow right"></span></button> <ul class="nav-dropdown" style="display:none;"><li class="dropdown-item"><!----> <a href="/interview/llm/" class="nav-link">
+  大模型面经
+</a></li><li class="dropdown-item"><!----> <a href="/interview/java/" class="nav-link">
+  Java面经
+</a></li><li class="dropdown-item"><!----> <a href="/interview/cpp/" aria-current="page" class="nav-link router-link-exact-active router-link-active">
+  C++面经
+</a></li></ul></div></div><div class="nav-item"><a href="https://github.com/youngyangyang04/llm-master" target="_blank" rel="noopener noreferrer" class="nav-link external">
+  大模型Github
+  <span><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg> <span class="sr-only">(opens new window)</span></span></a></div><div class="nav-item"><a href="https://programmercarl.com/" target="_blank" rel="noopener noreferrer" class="nav-link external">
+  代码随想录
+  <span><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg> <span class="sr-only">(opens new window)</span></span></a></div> <!----></nav>  <ul class="sidebar-links"><li><section class="sidebar-group collapsable depth-0"><p class="sidebar-heading open"><span>C++面经</span> <span class="arrow down"></span></p> <ul class="sidebar-links sidebar-group-items"><li><a href="/interview/cpp/bytedance-interview-1.html" class="sidebar-link">字节一面面经</a></li><li><a href="/interview/cpp/bytedance-interview-2.html" class="sidebar-link">字节二面面经</a></li><li><a href="/interview/cpp/bytedance-backend-interview.html" class="sidebar-link">字节后端一面面经</a></li><li><a href="/interview/cpp/baidu-test-interview.html" class="sidebar-link">百度测试开发一面面经</a></li><li><a href="/interview/cpp/yaxin-security-interview.html" class="sidebar-link">亚信安全C++一面面经</a></li><li><a href="/interview/cpp/uniview-embedded-interview.html" class="sidebar-link">宇视嵌软线下技术面</a></li><li><a href="/interview/cpp/xpeng-embedded-interview.html" class="sidebar-link">小鹏汽车嵌入式面经</a></li><li><a href="/interview/cpp/xpeng-embedded-interview-1.html" class="sidebar-link">小鹏汽车嵌入式测开技术面一面面经</a></li><li><a href="/interview/cpp/xpeng-embedded-interview-2.html" class="sidebar-link">小鹏汽车嵌入式测开技术面二面面经</a></li><li><a href="/interview/cpp/xiao-software-interview-1.html" class="sidebar-link">希奥端软件开发一面面经</a></li><li><a href="/interview/cpp/xiao-software-interview-2.html" class="sidebar-link">希奥端软件开发二面面经</a></li><li><a href="/interview/cpp/glodon-cpp-interview.html" class="sidebar-link">广联达c++技术面</a></li></ul></section></li></ul> </aside> <main class="page"> <div class="page-meta-host" style="display:none;"></div> <!----> <div class="theme-default-content content__default"><h1 id="c-面经汇总"><a href="#c-面经汇总" class="header-anchor">#</a> C++ 面经汇总</h1> <p>🔥 持续更新中，建议收藏（涵盖后端 / 嵌入式 / 测开）</p> <p>本页面整理了真实的 <strong>C++ 面试经验</strong>，覆盖互联网、车企、安防等方向，适用于校招与实习。</p> <hr> <h2 id="📌-如何使用本页"><a href="#📌-如何使用本页" class="header-anchor">#</a> 📌 如何使用本页</h2> <ul><li>👉 按岗位看：后端 / 嵌入式 / 测试开发</li> <li>👉 按公司刷：针对目标公司准备</li> <li>👉 找方向：明确自己技术栈的差距</li></ul> <hr> <h2 id="🏢-字节跳动-后端"><a href="#🏢-字节跳动-后端" class="header-anchor">#</a> 🏢 字节跳动（后端）</h2> <ul><li><a href="/interview/cpp/bytedance-interview-1.html">字节一面面经</a></li> <li><a href="/interview/cpp/bytedance-interview-2.html">字节二面面经</a></li> <li><a href="/interview/cpp/bytedance-backend-interview.html">字节后端一面面经</a></li></ul> <hr> <h2 id="🏢-百度-测试开发"><a href="#🏢-百度-测试开发" class="header-anchor">#</a> 🏢 百度（测试开发）</h2> <ul><li><a href="/interview/cpp/baidu-test-interview.html">百度测试开发一面面经</a></li></ul> <hr> <h2 id="🏢-亚信安全-c-开发"><a href="#🏢-亚信安全-c-开发" class="header-anchor">#</a> 🏢 亚信安全（C++开发）</h2> <ul><li><a href="/interview/cpp/yaxin-security-interview.html">亚信安全 C++ 一面面经</a></li></ul> <hr> <h2 id="🏢-宇视-嵌入式"><a href="#🏢-宇视-嵌入式" class="header-anchor">#</a> 🏢 宇视（嵌入式）</h2> <ul><li><a href="/interview/cpp/uniview-embedded-interview.html">宇视嵌软线下技术面</a></li></ul> <hr> <h2 id="🏢-小鹏汽车-嵌入式-测开"><a href="#🏢-小鹏汽车-嵌入式-测开" class="header-anchor">#</a> 🏢 小鹏汽车（嵌入式 / 测开）</h2> <ul><li><a href="/interview/cpp/xpeng-embedded-interview.html">小鹏汽车嵌入式面经</a></li> <li><a href="/interview/cpp/xpeng-embedded-interview-1.html">小鹏汽车嵌入式测开技术面一面面经</a></li> <li><a href="/interview/cpp/xpeng-embedded-interview-2.html">小鹏汽车嵌入式测开技术面二面面经</a></li></ul> <hr> <h2 id="🏢-希奥-软件开发"><a href="#🏢-希奥-软件开发" class="header-anchor">#</a> 🏢 希奥（软件开发）</h2> <ul><li><a href="/interview/cpp/xiao-software-interview-1.html">希奥端软件开发一面面经</a></li> <li><a href="/interview/cpp/xiao-software-interview-2.html">希奥端软件开发二面面经</a></li></ul> <hr> <h2 id="🏢-广联达"><a href="#🏢-广联达" class="header-anchor">#</a> 🏢 广联达</h2> <ul><li><a href="/interview/cpp/glodon-cpp-interview.html">广联达 C++ 技术面</a></li></ul> <hr> <h2 id="📚-推荐阅读"><a href="#📚-推荐阅读" class="header-anchor">#</a> 📚 推荐阅读</h2> <ul><li>👉 <a href="/interview/java/">Java 面经汇总</a></li> <li>👉 <a href="/" class="router-link-active">最强八股文</a></li></ul> <hr> <h2 id="🚀-总结"><a href="#🚀-总结" class="header-anchor">#</a> 🚀 总结</h2> <p>C++ 面试核心考察：</p> <ul><li>基础：内存管理、指针、STL、对象模型</li> <li>操作系统：进程/线程、调度、同步</li> <li>网络：socket、IO模型</li> <li>场景题：系统设计 &amp; 性能优化</li></ul> <blockquote><p>C++ 面试更看重底层理解，而不仅仅是业务经验。</p></blockquote></div> <footer class="page-edit"><!----> <div class="last-updated"><span class="prefix">Last Updated:</span> <span class="time">5/25/2026, 3:50:35 PM</span></div></footer> <!---->  <div class="comments-wrapper" data-v-558649bb><div class="comments-header" data-v-558649bb><h3 class="comments-title" data-v-558649bb>评论</h3> <!----></div> <div class="comments-loading" data-v-558649bb><p data-v-558649bb>验证登录状态...</p></div> <!----> <!----> <!----></div></main> <aside class="page-sidebar"> <div class="page-side-toolbar"><div class="option-box"><img src="/images/system/toggle.png" width="30px" alt="侧边栏" class="nozoom"> <span class="show-txt">侧边栏</span></div> <div class="option-box"><img src="/images/system/dark.svg" width="30px" alt="夜间模式" class="nozoom"> <span class="show-txt">夜间</span></div> <div class="option-box"><a href="https://jianli.kamacoder.com/" target="_blank" style="\n          display: flex;\n          flex-direction: column;\n          align-items: center;\n          text-decoration: none;\n        "><img src="/images/system/2025-08-14kamajianli.jpg" width="25px" alt="卡码简历" class="nozoom"> <span class="show-txt" style="margin-top: 5px">卡码简历</span></a></div> <div class="option-box"><a href="https://programmercarl.com" target="_blank" style="\n          display: flex;\n          flex-direction: column;\n          align-items: center;\n          text-decoration: none;\n        "><img src="/images/system/代码随想录.jpg" width="25px" alt="代码随想录" class="nozoom"> <span class="show-txt" style="margin-top: 5px">代码随想录</span></a></div> <div class="option-box"><a href="https://toudi.kamacoder.com" target="_blank" style="\n          display: flex;\n          flex-direction: column;\n          align-items: center;\n          text-decoration: none;\n        "><img src="/images/system/卡码投递表.jpg" width="25px" alt="卡码投递表" class="nozoom"> <span class="show-txt" style="margin-top: 5px">卡码投递表🔥</span></a></div> <div class="option-box"><img src="/images/system/实习校招202503.png" width="25px" alt="2026实习校招群" class="nozoom"> <span class="show-txt">2026群</span> <div class="toc-container"><div class="pos-box"><div class="icon-arrow"></div> <div class="scroll-box" style="text-align: center"><span style="font-size: 0.8rem; font-weight: bold">添加客服微信</span> <img src="/assets/img/26校招.5e9d30da.jpg" height="180px" alt="2026实习校招客服微信" style="margin: 10px">
+            PS：通过微信后，请发送<b>姓名-学校-年级-2026实习/校招</b></div></div></div></div> <div class="option-box"><img src="/images/system/red-heart.png" width="25px" alt="支持卡码笔记" class="nozoom"> <span class="show-txt">支持卡码笔记</span> <div class="toc-container"><div class="pos-box"><div class="icon-arrow"></div> <div class="scroll-box" style="text-align: center"><span style="font-size: 0.8rem; font-weight: bold">鼓励/支持/赞赏Carl</span> <img height="180px" src="/assets/img/网站赞赏.69fb25a5.jpg" alt="卡码笔记赞赏码" style="margin: 5px"> <br>1.
+            如果感觉本站对你很有帮助，也可以请Carl喝杯奶茶，金额大小不重要，心意已经收下
+            <br>2. 希望大家都能梦想成真，有好的前程，加油💪
+          </div></div></div></div></div>  </aside></div><div class="global-ui"><!----></div></div>
+    <script src="/assets/js/app.cc3b97ea.js" defer></script><script src="/assets/js/2.a7b01108.js" defer></script><script src="/assets/js/1.86f1b283.js" defer></script><script src="/assets/js/211.67bb9d14.js" defer></script>
+  </body>
+</html>

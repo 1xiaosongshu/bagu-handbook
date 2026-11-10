@@ -1,0 +1,13 @@
+# 中间产物 / 缓存
+_tmp/
+tmp/
+.workbuddy-ai/
+__pycache__/
+*.py[cod]
+.DS_Store
+*.log
+
+# 本地预览与测试截图
+*_preview.png
+/t_*.html
+/d_*.html
