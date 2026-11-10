@@ -11,3 +11,7 @@ __pycache__/
 *_preview.png
 /t_*.html
 /d_*.html
+
+# 部署工具产生的本地标记（不入库）
+.wbapp_*.genie
+.workbuddy/
