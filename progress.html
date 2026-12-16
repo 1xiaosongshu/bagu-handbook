@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>八股背诵 · 进度看板</title>
+<style>
+  :root{
+    --bg:#f6f6fb; --card:#fff; --ink:#1e1b4b; --sub:#6b7280;
+    --brand:#4f46e5; --brand2:#7c3aed; --line:#e5e7eb; --ok:#16a34a; --todo:#9ca3af;
+    --shadow:0 1px 3px rgba(30,27,75,.08),0 8px 24px rgba(79,70,229,.06);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;}
+  .wrap{max-width:960px;margin:0 auto;padding:28px 20px 80px}
+  header.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+  h1{font-size:22px;margin:0}
+  .sub{color:var(--sub);font-size:13px;margin-top:4px}
+  .btns{display:flex;gap:8px;flex-wrap:wrap}
+  a.btn,button.btn{display:inline-block;border:1px solid var(--line);background:var(--card);color:var(--ink);
+    padding:8px 14px;border-radius:10px;font-size:13px;cursor:pointer;text-decoration:none;box-shadow:var(--shadow)}
+  a.btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border-color:transparent}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+  .stat .num{font-size:26px;font-weight:800}
+  .stat .lab{color:var(--sub);font-size:12px;margin-top:2px}
+  .bar{height:8px;background:#ececf5;border-radius:99px;overflow:hidden;margin-top:10px}
+  .bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--brand2));border-radius:99px}
+  .lvrow{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:13px}
+  .lvrow .tag{min-width:76px;font-weight:700}
+  .lvrow .bar{flex:1;margin:0}
+  .lvrow .n{min-width:64px;text-align:right;color:var(--sub)}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:16px}
+  .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+  .tab{border:1px solid var(--line);background:#fafaff;border-radius:99px;padding:6px 12px;font-size:13px;cursor:pointer}
+  .tab.on{background:var(--brand);color:#fff;border-color:transparent}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 11px;font-size:12px;cursor:pointer;color:#374151}
+  .chip.on{background:#eef2ff;color:var(--brand);border-color:#c7d2fe;font-weight:700}
+  input.search{flex:1;min-width:180px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px}
+  .list{display:flex;flex-direction:column;gap:6px}
+  a.item{display:flex;gap:10px;align-items:center;padding:9px 12px;border:1px solid var(--line);border-radius:10px;
+    text-decoration:none;color:var(--ink);background:#fff}
+  a.item:hover{border-color:#c7d2fe;background:#fafaff}
+  a.item .st{width:52px;flex:none;font-size:12px;color:var(--ok);font-weight:700}
+  a.item.todo .st{color:var(--todo);font-weight:500}
+  a.item .ttl{flex:1;font-size:14px}
+  a.item .meta{color:var(--sub);font-size:12px;flex:none}
+  .pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:11px;font-weight:700;flex:none}
+  .lv-S{background:#fee2e2;color:#b91c1c} .lv-A{background:#ffedd5;color:#c2410c}
+  .lv-B{background:#ecfccb;color:#4d7c0f} .lv-开发专属{background:#dbeafe;color:#1d4ed8}
+  .lv-算法专属{background:#e0e7ff;color:#4338ca} .lv-方向考点{background:#f3e8ff;color:#7e22ce}
+  .empty{color:var(--sub);text-align:center;padding:40px 0;font-size:14px}
+  .note{font-size:12px;color:var(--sub);margin-top:14px;line-height:1.8}
+  code{background:#eef2ff;color:#4338ca;border-radius:6px;padding:1px 6px;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>📊 八股背诵 · 进度看板</h1>
+      <div class="sub" id="updatedAt">正在读取 progress.json…</div>
+    </div>
+    <div class="btns">
+      <a class="btn primary" href="index.html">打开手册 index.html</a>
+      <button class="btn" id="reloadBtn">↻ 重新读取</button>
+      <button class="btn" id="pickBtn">选择本地 progress.json</button>
+      <input type="file" id="file" accept="application/json,.json" style="display:none">
+    </div>
+  </header>
+
+  <div class="cards">
+    <div class="stat"><div class="num" id="ovNum">– / –</div><div class="lab">已背 / 总数</div><div class="bar"><i id="ovBar"></i></div></div>
+    <div class="stat"><div class="num" id="ovPct">–%</div><div class="lab">完成率</div><div class="bar"><i id="ovBar2"></i></div></div>
+    <div class="stat"><div class="num" id="ovTodo">–</div><div class="lab">还没背</div><div class="bar"><i id="ovBar3" style="background:linear-gradient(90deg,#94a3b8,#cbd5e1)"></i></div></div>
+  </div>
+
+  <div class="panel" style="margin-bottom:16px">
+    <div style="font-weight:700;margin-bottom:10px">按等级</div>
+    <div id="lvStats"></div>
+  </div>
+
+  <div class="panel">
+    <div class="controls">
+      <button class="tab on" data-f="all">全部</button>
+      <button class="tab" data-f="done">只看已背</button>
+      <button class="tab" data-f="todo">只看未背</button>
+      <span style="width:1px;height:20px;background:var(--line)"></span>
+      <button class="chip on" data-lv="">全部等级</button>
+      <button class="chip" data-lv="S">S</button>
+      <button class="chip" data-lv="A">A</button>
+      <button class="chip" data-lv="B">B</button>
+      <button class="chip" data-lv="开发专属">开发专属</button>
+      <button class="chip" data-lv="算法专属">算法专属</button>
+      <input class="search" id="q" placeholder="搜索考点 / 模块…">
+    </div>
+    <div class="list" id="list"></div>
+    <div class="note">
+      同步方式：在手册页点 <code>☁ 同步进度</code> 会生成 <code>progress.json</code>（自动下载并复制到剪贴板），
+      把它放到本仓库根目录覆盖同名文件并推送，这里就会更新；换设备时在手册页点 <code>⇪ 导入</code> 选择该文件即可恢复打勾。
+      点击任意题目可直接跳到手册对应卡片。
+    </div>
+  </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+let DATA={updated:null,total:0,count:0,done:[],meta:[]};
+let F='all', LV='';
+
+function readJSON(obj){
+  DATA.updated = obj.updated || null;
+  DATA.total = obj.total || (Array.isArray(obj.meta)?obj.meta.length:0);
+  DATA.done = Array.isArray(obj) ? obj.map(String) : (Array.isArray(obj.done)?obj.done.map(String):[]);
+  DATA.meta = Array.isArray(obj.meta)?obj.meta:[];
+  DATA.count = obj.count!=null ? obj.count : DATA.done.length;
+  render();
+}
+
+function load(){
+  fetch('progress.json',{cache:'no-store'})
+    .then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+    .then(readJSON)
+    .catch(()=>{
+      $('#updatedAt').textContent='读不到 progress.json（本地 file:// 打开时）：点右上「选择本地 progress.json」手动载入。';
+    });
+}
+
+function lvOf(t){ return t && t.l ? t.l : '其他'; }
+function pct(a,b){ return b? (a/b*100).toFixed(1) : '0.0'; }
+
+function render(){
+  const doneSet=new Set(DATA.done);
+  const meta=DATA.meta||[];
+  const total=DATA.total || meta.length;
+  const n=DATA.done.length;
+  $('#ovNum').textContent=n+' / '+total;
+  $('#ovPct').textContent=pct(n,total)+'%';
+  $('#ovTodo').textContent=Math.max(0,total-n);
+  $('#ovBar').style.width=pct(n,total)+'%';
+  $('#ovBar2').style.width=pct(n,total)+'%';
+  $('#ovBar3').style.width=(total? (Math.max(0,total-n)/total*100).toFixed(1):0)+'%';
+  $('#updatedAt').textContent = DATA.updated
+    ? ('数据更新时间：'+new Date(DATA.updated).toLocaleString('zh-CN'))
+    : '尚未同步过进度（在手册页点 ☁ 同步进度 导出）';
+
+  // 等级分布
+  const order=['S','A','B','开发专属','算法专属','方向考点','其他'];
+  const buckets={}; order.forEach(k=>buckets[k]={y:0,n:0});
+  meta.forEach(m=>{ const k=lvOf(m); if(!buckets[k]) buckets[k]={y:0,n:0};
+    buckets[k].n++; if(doneSet.has(m.id)) buckets[k].y++; });
+  $('#lvStats').innerHTML = order.filter(k=>buckets[k]&&buckets[k].n>0).map(k=>{
+    const b=buckets[k];
+    return `<div class="lvrow"><span class="tag">${k}</span><span class="bar"><i style="width:${pct(b.y,b.n)}%"></i></span><span class="n">${b.y}/${b.n}</span></div>`;
+  }).join('') || '<div class="empty">暂无 meta 数据</div>';
+
+  // 清单
+  const q=($('#q').value||'').trim().toLowerCase();
+  let rows=meta.map(m=>({...m, done:doneSet.has(m.id)}));
+  if(F==='done') rows=rows.filter(r=>r.done);
+  if(F==='todo') rows=rows.filter(r=>!r.done);
+  if(LV) rows=rows.filter(r=>lvOf(r)===LV);
+  if(q) rows=rows.filter(r=>((r.t||'')+' '+(r.m||'')+' '+r.id).toLowerCase().includes(q));
+  const lvCls=l=>'lv-'+(l||'其他');
+  $('#list').innerHTML = rows.length ? rows.map(r=>`
+    <a class="item ${r.done?'':'todo'}" href="index.html#${encodeURIComponent(r.id)}">
+      <span class="st">${r.done?'✓ 已背':'未背'}</span>
+      <span class="ttl">${escapeHTML(r.t||r.id)}</span>
+      <span class="pill ${lvCls(r.l)}">${escapeHTML(r.l||'–')}</span>
+      <span class="meta">${escapeHTML(r.m||'')}</span>
+    </a>`).join('') : '<div class="empty">没有匹配的题目</div>';
+}
+
+function escapeHTML(s){ return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); F=b.dataset.f; render();
+}));
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); LV=b.dataset.lv; render();
+}));
+$('#q').addEventListener('input',render);
+$('#reloadBtn').addEventListener('click',load);
+$('#pickBtn').addEventListener('click',()=>$('#file').click());
+$('#file').addEventListener('change',e=>{
+  const f=e.target.files && e.target.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=()=>{ try{ readJSON(JSON.parse(r.result)); }catch(err){ alert('解析失败：'+err.message); } };
+  r.readAsText(f); e.target.value='';
+});
+load();
+</script>
+</body>
+</html>
